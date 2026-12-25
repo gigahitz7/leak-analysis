@@ -1,0 +1,40 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=30034)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=200MB, CPU_MAX_OCCUPY=20%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 17:34:03,493 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 17:34:03,493 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 200MB 		[ WARNING: Recommend Over 256MB ]
+ [ CPU    ] Limit: 20%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 17:34:05,504 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 17:34:08,516 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 17:34:11,528 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-25 17:34:14,541 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-25 17:34:17,556 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-25 17:34:20,570 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-25 17:34:23,586 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-25 17:34:26,602 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-25 17:34:26,602 [CRITICAL] [MemoryGuard] Memory limit exceeded (200MB >= 200MB) / (Recommend Over 256MB)
+2026-12-25 17:34:26,602 [CRITICAL] [MemoryGuard] Self-terminating process 592 to prevent system instability.
+[결과] MEMORY_LIMIT=200 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false → 23초 뒤 종료 코드 137: SIGKILL(9)을 받고 종료

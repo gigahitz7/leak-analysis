@@ -1,0 +1,42 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=30034)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 17:36:51,672 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 17:36:51,672 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 17:36:53,673 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-12-25 17:36:53,673 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 17:36:56,774 [INFO] [CpuWorker] Current Load: 5.43%
+2026-12-25 17:36:59,875 [INFO] [CpuWorker] Current Load: 6.57%
+2026-12-25 17:37:02,976 [INFO] [CpuWorker] Current Load: 7.96%
+2026-12-25 17:37:06,077 [INFO] [CpuWorker] Current Load: 11.57%
+2026-12-25 17:37:09,178 [INFO] [CpuWorker] Current Load: 20.31%
+2026-12-25 17:37:12,279 [INFO] [CpuWorker] Current Load: 28.34%
+2026-12-25 17:37:15,380 [INFO] [CpuWorker] Current Load: 37.97%
+2026-12-25 17:37:18,481 [INFO] [CpuWorker] Current Load: 44.62%
+2026-12-25 17:37:21,582 [INFO] [CpuWorker] Current Load: 54.13%
+2026-12-25 17:37:21,683 [CRITICAL] [CpuWorker] CPU Threshold Violated! (54.129999999999995%).
+[결과] MEMORY_LIMIT=512 CPU_MAX_OCCUPY=100 MULTI_THREAD_ENABLE=false → 30초 뒤 종료 코드 143: SIGTERM(15)을 받고 종료

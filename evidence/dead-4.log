@@ -1,0 +1,59 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=30034)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=20%, MULTI_THREAD_ENABLE=True
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 17:47:45,388 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 17:47:45,388 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 20%  		[ OK ]
+ [ THREAD ] Concurrency: True 		[ WARNING ]
+--------------------------------------------------
+ >>> SYSTEM WARNING: POTENTIAL DEADLOCK IN CONCURRENT MODE.
+==================================================
+
+2026-12-25 17:47:47,389 [WARNING] [AgentWorker] Initializing concurrent transaction processors...
+2026-12-25 17:47:47,389 [WARNING] [System] CAUTION: Strict resource locking is enabled.
+2026-12-25 17:47:52,390 [INFO] [Worker-Thread-1] Process Started. Attempting to lock [Shared_Memory_A]...
+2026-12-25 17:47:52,390 [INFO] [AgentWorker][Worker-Thread-2] Process Started. Attempting to lock [Socket_Pool_B]...
+2026-12-25 17:47:52,390 [INFO] [AgentWorker] Waiting for worker threads to complete transactions...
+2026-12-25 17:47:52,390 [INFO] [AgentWorker][Worker-Thread-1] LOCK ACQUIRED: [Shared_Memory_A]. (Holding...)
+2026-12-25 17:47:52,390 [INFO] [AgentWorker][Worker-Thread-2] LOCK ACQUIRED: [Socket_Pool_B]. (Holding...)
+2026-12-25 17:47:52,390 [INFO] [AgentWorker][Worker-Thread-1] Processing critical data in Memory A...
+2026-12-25 17:47:52,390 [INFO] [AgentWorker][Worker-Thread-2] Establishing network connections in Pool B...
+2026-12-25 17:47:54,391 [INFO] [AgentWorker][Worker-Thread-1] Need resource [Socket_Pool_B] to finish job.
+2026-12-25 17:47:54,391 [INFO] [AgentWorker][Worker-Thread-2] Need resource [Shared_Memory_A] to write logs.
+2026-12-25 17:47:54,391 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-25 17:47:54,391 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+Traceback (most recent call last):
+  File "os_pbl.py", line 845, in <module>
+  File "os_pbl.py", line 762, in run_scenario
+  File "os_pbl.py", line 725, in trigger_deadlock
+  File "threading.py", line 1147, in join
+  File "threading.py", line 1167, in _wait_for_tstate_lock
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "os_pbl.py", line 848, in <module>
+  File "logging/__init__.py", line 1539, in info
+  File "logging/__init__.py", line 1660, in _log
+KeyboardInterrupt
+[PYI-635:ERROR] Failed to execute script 'os_pbl' due to unhandled exception!
+[결과] MEMORY_LIMIT=512 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=true → 14초 뒤 종료 코드 143: SIGTERM(15)을 받고 종료

@@ -1,0 +1,82 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=30034)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=20%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 17:47:03,020 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 17:47:03,020 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 20%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 17:47:05,020 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+
+>>> [SYSTEM] ALL CONFIGURATIONS OPTIMAL. RUNNING STABILITY TEST... <<<
+
+2026-12-25 17:47:05,021 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-25 17:47:05,021 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-25 17:47:05,021 [INFO] [Scheduler] Starting task execution...
+2026-12-25 17:47:05,021 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-25 17:47:05,071 [INFO] [Thread-B] Calculating... (40%)
+2026-12-25 17:47:05,122 [INFO] [Thread-B] Calculating... (60%)
+2026-12-25 17:47:05,172 [INFO] [Thread-B] Calculating... (80%)
+2026-12-25 17:47:05,223 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-25 17:47:05,273 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-25 17:47:05,324 [INFO] [Thread-C] Calculating... (40%)
+2026-12-25 17:47:05,374 [INFO] [Thread-C] Calculating... (60%)
+2026-12-25 17:47:05,425 [INFO] [Thread-C] Calculating... (80%)
+2026-12-25 17:47:05,475 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-25 17:47:05,526 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-25 17:47:05,576 [INFO] [Thread-A] Calculating... (40%)
+2026-12-25 17:47:05,627 [INFO] [Thread-A] Calculating... (60%)
+2026-12-25 17:47:05,677 [INFO] [Thread-A] Calculating... (80%)
+2026-12-25 17:47:05,728 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-25 17:47:05,778 [INFO] [Scheduler] All tasks completed.
+2026-12-25 17:47:05,790 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 17:47:05,791 [INFO] [CpuWorker] Started. Maximum CPU Limit: 20%
+2026-12-25 17:47:05,791 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 17:47:08,805 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 17:47:08,891 [INFO] [CpuWorker] Current Load: 10.86%
+2026-12-25 17:47:11,819 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-25 17:47:11,992 [INFO] [CpuWorker] Current Load: 19.79%
+2026-12-25 17:47:14,093 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-25 17:47:14,830 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-25 17:47:15,094 [INFO] [CpuWorker] Current Load: 20.00%
+2026-12-25 17:47:17,844 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-25 17:47:18,195 [INFO] [CpuWorker] Current Load: 17.72%
+2026-12-25 17:47:20,858 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-25 17:47:21,296 [INFO] [CpuWorker] Current Load: 7.83%
+2026-12-25 17:47:23,396 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-25 17:47:23,871 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-25 17:47:24,397 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 17:47:26,882 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-25 17:47:27,498 [INFO] [CpuWorker] Current Load: 6.04%
+2026-12-25 17:47:29,895 [INFO] [MemoryWorker] Current Heap: 225MB
+2026-12-25 17:47:30,599 [INFO] [CpuWorker] Current Load: 14.75%
+2026-12-25 17:47:32,701 [INFO] [CpuWorker] Peak reached (20.00%). Starting cooldown...
+2026-12-25 17:47:32,906 [INFO] [MemoryWorker] Current Heap: 250MB
+2026-12-25 17:47:33,701 [INFO] [CpuWorker] Current Load: 20.00%
+2026-12-25 17:47:35,918 [INFO] [MemoryWorker] Current Heap: 275MB
+2026-12-25 17:47:36,803 [INFO] [CpuWorker] Current Load: 13.40%
+2026-12-25 17:47:38,930 [INFO] [MemoryWorker] Current Heap: 300MB
+2026-12-25 17:47:39,905 [INFO] [CpuWorker] Current Load: 12.42%
+2026-12-25 17:47:41,941 [INFO] [MemoryWorker] Current Heap: 325MB
+[결과] MEMORY_LIMIT=512 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false → 40초 뒤 종료 코드 137: 정한 시간이 다 되어 실험을 끝냄 (앱은 살아 있었음)

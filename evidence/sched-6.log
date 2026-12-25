@@ -1,0 +1,56 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=30034)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /var/log/agent-app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=20%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 17:43:21,093 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 17:43:21,093 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 20%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 17:43:23,093 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+
+>>> [SYSTEM] ALL CONFIGURATIONS OPTIMAL. RUNNING STABILITY TEST... <<<
+
+2026-12-25 17:43:23,094 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-25 17:43:23,094 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-25 17:43:23,094 [INFO] [Scheduler] Starting task execution...
+2026-12-25 17:43:23,094 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-25 17:43:23,144 [INFO] [Thread-B] Calculating... (40%)
+2026-12-25 17:43:23,195 [INFO] [Thread-B] Calculating... (60%)
+2026-12-25 17:43:23,245 [INFO] [Thread-B] Calculating... (80%)
+2026-12-25 17:43:23,295 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-25 17:43:23,346 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-25 17:43:23,396 [INFO] [Thread-C] Calculating... (40%)
+2026-12-25 17:43:23,447 [INFO] [Thread-C] Calculating... (60%)
+2026-12-25 17:43:23,497 [INFO] [Thread-C] Calculating... (80%)
+2026-12-25 17:43:23,548 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-25 17:43:23,599 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-25 17:43:23,649 [INFO] [Thread-A] Calculating... (40%)
+2026-12-25 17:43:23,700 [INFO] [Thread-A] Calculating... (60%)
+2026-12-25 17:43:23,750 [INFO] [Thread-A] Calculating... (80%)
+2026-12-25 17:43:23,801 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-25 17:43:23,851 [INFO] [Scheduler] All tasks completed.
+2026-12-25 17:43:23,861 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 17:43:23,862 [INFO] [CpuWorker] Started. Maximum CPU Limit: 20%
+2026-12-25 17:43:23,862 [INFO] [CpuWorker] Current Load: 5.00%
+[결과] MEMORY_LIMIT=512 CPU_MAX_OCCUPY=20 MULTI_THREAD_ENABLE=false → 5초 뒤 종료 코드 137: 정한 시간이 다 되어 실험을 끝냄 (앱은 살아 있었음)
